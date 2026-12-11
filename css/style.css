@@ -1,91 +1,184 @@
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-top: 48px;
+/* Fælles designværdier */
+:root {
+    --color-background: #111111;
+    --color-text: #fafafa;
+    --font-family: "Exo", sans-serif;
+    --project-card-width: 357px;
 }
 
-header a {
+/* Grundindstillinger */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding-inline: 24px;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-family);
+    font-weight: 500;
+}
+
+a {
     color: inherit;
+}
+
+a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 6px;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Header og navigation */
+.site-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-top: 48px;
 }
 
 .main-navigation {
     display: flex;
-    gap: 32px;
+    flex-wrap: wrap;
+    gap: 12px 32px;
 }
 
 .main-navigation a {
-    font-family: "Exo", sans-serif;
-    font-weight: 500;
     font-size: 1.125rem;
     line-height: 1.5rem;
     text-transform: uppercase;
     text-decoration: none;
 }
 
-body {
-  margin: 0;
-  padding-inline: 24px;
-  background-color: #111111;
-  color: #fafafa;
+.main-navigation a[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: 6px;
 }
 
-@media (min-width: 768px) {
-  body {
-    padding-inline: 48px;
-  }
-}
-
-@media (min-width: 1200px) {
-  body {
-    padding-inline: 120px;
-  }
-}
-
-.intro {
-    font-family: "Exo", sans-serif;
-    font-weight: 500;
+/* Fælles typografi */
+.intro,
+.case-intro {
     margin-top: 80px;
 }
 
-.intro p {
-    margin: 0 0 12px;
+.intro h1,
+.case-intro h1 {
+    margin: 0;
+    font-size: 2.875rem;
+    line-height: 3.5rem;
+    letter-spacing: -0.02em;
+}
+
+.intro h1,
+.project-card h2 {
+    font-weight: 500;
+}
+
+.case-intro h1 {
+    font-weight: 700;
+}
+
+.intro p,
+.project-card h2 {
     font-size: 0.875rem;
     line-height: 1.25rem;
 }
 
-.intro h1 {
-    margin: 0;
-    font-size: 2.875rem;
-    line-height: 3.5rem;
-    font-weight: 500;
-    letter-spacing: -0.02em;
+/* Forsidens og projektoversigtens intro */
+.intro p {
+    margin: 0 0 12px;
 }
 
-.project-card {
-    max-width: 357px;
+/* Projektkort */
+.projects-grid {
+    display: grid;
+    grid-template-columns: minmax(0, var(--project-card-width));
+    justify-content: center;
+    gap: 48px 32px;
+    margin-top: 48px;
 }
 
-.project-card img {
-    display: block;
+.project-card img,
+.case-image {
     width: 100%;
-    height: auto;
 }
 
 .project-card h2 {
     margin: 20px 0 0;
-    font-family: "Exo", sans-serif;
-    font-weight: 500;
-    font-size: 0.875rem;
-    line-height: 1.25rem;
     text-align: center;
 }
 
-.projects-grid {
+.project-card a {
+    display: block;
+    text-decoration: none;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .project-card {
+        transition: transform 0.2s ease;
+    }
+
+    .project-card:hover {
+        transform: translateY(-4px);
+    }
+}
+
+/* Den enkelte projektsides intro */
+.case-intro {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 357px));
-    justify-content: space-between;
-    column-gap: 32px;
-    row-gap: 32px;
-    margin-top: 48px;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.case-intro a {
+    justify-self: start;
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+}
+
+.case-intro p {
+    margin: 0;
+}
+
+.case-category {
+    font-size: 0.875rem;
+    line-height: 1.125rem;
+    letter-spacing: 0.12em;
+}
+
+.case-description {
+    font-size: 1.25rem;
+    line-height: 1.875rem;
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+    body {
+        padding-inline: 48px;
+    }
+
+    .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, var(--project-card-width)));
+        justify-content: space-between;
+    }
+}
+
+/* Desktop */
+@media (min-width: 1200px) {
+    body {
+        padding-inline: 120px;
+    }
+
+    .projects-grid {
+        grid-template-columns: repeat(3, minmax(0, var(--project-card-width)));
+    }
 }
