@@ -564,7 +564,24 @@ img {
 
 @media (width < 768px) {
     .site-header {
-        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+        gap: 0;
+    }
+
+    /* Logo og menuknap på samme række */
+    .site-header > a,
+    .mobile-menu {
+        grid-area: 1 / 1;
+    }
+
+    .site-header > a {
+        display: grid;
+        align-items: center;
+        justify-self: start;
+        min-height: 48px;
+        z-index: 1;
     }
 
     .site-header > .main-navigation {
@@ -577,11 +594,18 @@ img {
 
     .mobile-menu summary {
         display: grid;
-        place-items: center;
+        align-items: center;
+        justify-items: end;
         width: 48px;
         height: 48px;
-        cursor: pointer;
+        margin-left: auto;
         list-style: none;
+        cursor: pointer;
+    }
+
+    /* SVG'en har 3 px luft efter stregerne */
+    .mobile-menu summary svg {
+        transform: translateX(3px);
     }
 
     .mobile-menu summary:focus-visible {
@@ -598,16 +622,13 @@ img {
         display: inline;
     }
 
+    /* Den åbne menu gør headeren højere og skubber indholdet ned */
     .mobile-menu .main-navigation {
-        position: absolute;
-        z-index: 2;
-        inset: 100% 0 auto;
         display: grid;
         gap: 0;
         margin-top: 8px;
-        padding: 8px 16px;
-        border: 1px solid var(--color-border);
-        background-color: var(--color-background);
+        padding-block: 8px;
+        border-block: 1px solid var(--color-border);
     }
 
     .mobile-menu .main-navigation a {
