@@ -16,7 +16,8 @@
 }
 
 body {
-    margin: 0;
+    margin: 0 auto;
+    max-width: 842px;
     padding-inline: 24px;
     background-color: var(--color-background);
     color: var(--color-text);
@@ -52,7 +53,7 @@ img {
 .main-navigation {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px 32px;
+    gap: 12px clamp(16px, 3vw, 32px);
 }
 
 .main-navigation a {
@@ -62,7 +63,8 @@ img {
     text-decoration: none;
 }
 
-.main-navigation a[aria-current="page"] {
+.main-navigation a[aria-current="page"],
+.main-navigation a[aria-current="location"] {
     text-decoration: underline;
     text-underline-offset: 6px;
 }
@@ -72,8 +74,8 @@ img {
 .case-intro h1,
 .contact-intro h1 {
     margin: 0;
-    font-size: 2.875rem;
-    line-height: 3.5rem;
+    font-size: clamp(2rem, 4vw, 2.875rem);
+    line-height: 1.22;
     letter-spacing: -0.02em;
     font-weight: 500;
 }
@@ -162,7 +164,6 @@ img {
 
 .project-category .projects-grid {
     margin-top: 32px;
-    justify-content: space-between;
 }
 
 /* Projektoversigtens kort */
@@ -464,6 +465,7 @@ img {
 }
 
 .footer-contact-link {
+    min-width: 0;
     margin-left: auto;
     overflow-wrap: anywhere;
 }
@@ -494,18 +496,16 @@ img {
     }
 }
 
-/* To kontaktkolonner, når der er plads */
-@media (min-width: 1000px) {
+/* Desktop: tre kort og to kontaktkolonner */
+@media (min-width: 1200px) {
     .contact-layout {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         margin-top: 120px;
     }
-}
 
-/* Desktop */
-@media (min-width: 1200px) {
     body {
-        padding-inline: 120px;
+        max-width: 1440px;
+        padding-inline: clamp(48px, calc(30vw - 312px), 120px);
     }
 
     .projects-grid {
@@ -513,5 +513,105 @@ img {
             3,
             minmax(0, var(--project-card-width))
         );
+    }
+}
+/* Ikoner og navigation med tastatur */
+.button-icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.skip-link {
+    position: absolute;
+    left: 24px;
+    top: 8px;
+    padding: 12px 16px;
+    background: var(--color-text);
+    color: var(--color-background);
+    transform: translateY(-200%);
+    z-index: 10;
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+/* Smalle skærme: plads til navigation og lange overskrifter */
+@media (max-width: 599px) {
+    .site-header {
+        padding-top: 32px;
+    }
+
+    .intro, .case-intro, .about-intro, .contact-layout,
+    .category-navigation, .project-category, .case-section, .site-footer {
+        margin-top: 48px;
+    }
+
+    h1, h2, h3 {
+        overflow-wrap: anywhere;
+    }
+
+    .footer-contact-link {
+        margin-left: 0;
+    }
+}
+
+/* På mobil åbner Menu det samme sæt links som desktopnavigationen. */
+.mobile-menu {
+    display: none;
+}
+
+@media (width < 768px) {
+    .site-header {
+        position: relative;
+    }
+
+    .site-header > .main-navigation {
+        display: none;
+    }
+
+    .mobile-menu {
+        display: block;
+    }
+
+    .mobile-menu summary {
+        display: grid;
+        place-items: center;
+        width: 48px;
+        height: 48px;
+        cursor: pointer;
+        list-style: none;
+    }
+
+    .mobile-menu summary:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 4px;
+    }
+
+    .menu-cross,
+    .mobile-menu[open] .menu-bars {
+        display: none;
+    }
+
+    .mobile-menu[open] .menu-cross {
+        display: inline;
+    }
+
+    .mobile-menu .main-navigation {
+        position: absolute;
+        z-index: 2;
+        inset: 100% 0 auto;
+        display: grid;
+        gap: 0;
+        margin-top: 8px;
+        padding: 8px 16px;
+        border: 1px solid var(--color-border);
+        background-color: var(--color-background);
+    }
+
+    .mobile-menu .main-navigation a {
+        display: block;
+        padding-block: 12px;
     }
 }

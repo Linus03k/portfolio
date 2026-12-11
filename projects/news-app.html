@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>News App | Linus' Portfolio</title>
+    <title>New News | Linus' Portfolio</title>
 
     <link
         rel="stylesheet"
@@ -13,6 +13,7 @@
 </head>
 
 <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
         <a href="../index.html">
             <img
@@ -22,20 +23,35 @@
         </a>
 
         <nav class="main-navigation" aria-label="Main navigation">
-            <a href="../projects.html">Projects</a>
+            <a href="../projects.html" aria-current="location">Projects</a>
             <a href="../about.html">About</a>
             <a href="../contact.html">Contact</a>
         </nav>
+
+        <details class="mobile-menu">
+            <summary aria-label="Menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path class="menu-bars" d="M3 6h18 M3 12h18 M3 18h18"/>
+                    <path class="menu-cross" d="m5 5 14 14 M19 5 5 19"/>
+                </svg>
+            </summary>
+            <nav class="main-navigation" aria-label="Main navigation">
+                <a href="../projects.html" aria-current="location">Projects</a>
+                <a href="../about.html">About</a>
+                <a href="../contact.html">Contact</a>
+            </nav>
+        </details>
     </header>
 
-    <main>
+    <main id="main-content">
         <article class="case">
             <header class="case-intro">
                 <a href="../projects.html">All projects</a>
 
                 <p class="case-category">Digital Design</p>
 
-                <h1>A News App Designed for Reading</h1>
+                <h1>New News</h1>
 
                 <p class="case-description">
                     In a Design Thinking workshop at UCL, I explored how
@@ -47,9 +63,7 @@
             <img
                 class="case-image"
                 src="../assets/images/project-03/news-first.webp"
-                alt="Two phone mockups presenting the news app concept"
-                width="2400"
-                height="960">
+                alt="Two phone mockups presenting the news app concept" width="2400" height="960">
 
             <section class="case-section">
                 <h2>Overview</h2>
@@ -106,9 +120,7 @@
                     class="case-image"
                     src="../assets/images/project-03/news-second.webp"
                     alt="Four screens showing the news app interface"
-                    width="2400"
-                    height="720"
-                    loading="lazy">
+                    loading="lazy" width="2400" height="720">
             </section>
 
             <section class="case-section">
@@ -144,29 +156,17 @@
     <footer class="site-footer">
         <div class="footer-contact">
             <p>Have an idea? Let’s make it impossible to ignore.</p>
-
             <a class="contact-button" href="../contact.html">
                 Get in touch
-                <span aria-hidden="true">↗</span>
+                <img class="button-icon" src="../assets/icons/mail-dark.svg" alt="" width="24" height="24">
             </a>
         </div>
-
         <div class="footer-details">
             <a href="../index.html">
-                <img
-                    src="../assets/icons/logo-lk.svg"
-                    alt="Linus – Home"
-                    width="64"
-                    loading="lazy">
+                <img src="../assets/icons/logo-lk.svg" alt="Linus – Home" width="64" loading="lazy">
             </a>
-
             <p class="footer-name">Linus Kleberg / Odense</p>
-
-            <a
-                class="footer-contact-link"
-                href="mailto:lkhe84171@edu.ucl.dk">
-                lkhe84171@edu.ucl.dk
-            </a>
+            <a class="footer-contact-link" href="mailto:lkhe84171@edu.ucl.dk">lkhe84171@edu.ucl.dk</a>
         </div>
     </footer>
 </body>

@@ -13,6 +13,7 @@
 </head>
 
 <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
         <a href="index.html">
             <img
@@ -26,9 +27,24 @@
             <a href="about.html">About</a>
             <a href="contact.html">Contact</a>
         </nav>
+
+        <details class="mobile-menu">
+            <summary aria-label="Menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path class="menu-bars" d="M3 6h18 M3 12h18 M3 18h18"/>
+                    <path class="menu-cross" d="m5 5 14 14 M19 5 5 19"/>
+                </svg>
+            </summary>
+            <nav class="main-navigation" aria-label="Main navigation">
+                <a href="projects.html" aria-current="page">Projects</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </details>
     </header>
 
-    <main>
+    <main id="main-content">
         <section class="intro">
             <h1>Deep dive</h1>
 
@@ -53,7 +69,7 @@
                         <img
                             src="assets/images/project-03/news-card.webp"
                             alt=""
-                            loading="lazy">
+                            loading="lazy" width="714" height="512">
 
                         <h3>New News</h3>
 
@@ -71,7 +87,7 @@
                         <img
                             src="assets/images/project-05/dating-card.webp"
                             alt=""
-                            loading="lazy">
+                            loading="lazy" width="714" height="512">
 
                         <h3>Together</h3>
 
@@ -89,7 +105,7 @@
                         <img
                             src="assets/images/project-06/algren-card.webp"
                             alt=""
-                            loading="lazy">
+                            loading="lazy" width="714" height="512">
 
                         <h3 lang="da">Algreen Anlæg</h3>
 
@@ -113,7 +129,7 @@
                         <img
                             src="assets/images/project-02/chain-card.webp"
                             alt=""
-                            loading="lazy">
+                            loading="lazy" width="714" height="512">
 
                         <h3>Break the Chain</h3>
 
@@ -131,9 +147,9 @@
                         <img
                             src="assets/images/project-04/chaos-card.webp"
                             alt=""
-                            loading="lazy">
+                            loading="lazy" width="714" height="512">
 
-                        <h3>Kitchen chaos</h3>
+                        <h3 lang="da">Køkkenkaos</h3>
 
                         <p>
                             A stop-motion film about a mushroom that
@@ -155,7 +171,7 @@
                         <img
                             src="assets/images/project-01/makker-card.webp"
                             alt=""
-                            loading="lazy">
+                            loading="lazy" width="714" height="512">
 
                         <h3 lang="da">En stribet makker</h3>
 
@@ -174,29 +190,17 @@
     <footer class="site-footer">
         <div class="footer-contact">
             <p>Have an idea? Let’s make it impossible to ignore.</p>
-
             <a class="contact-button" href="contact.html">
                 Get in touch
-                <span aria-hidden="true">↗</span>
+                <img class="button-icon" src="assets/icons/mail-dark.svg" alt="" width="24" height="24">
             </a>
         </div>
-
         <div class="footer-details">
             <a href="index.html">
-                <img
-                    src="assets/icons/logo-lk.svg"
-                    alt="Linus – Home"
-                    width="64"
-                    loading="lazy">
+                <img src="assets/icons/logo-lk.svg" alt="Linus – Home" width="64" loading="lazy">
             </a>
-
             <p class="footer-name">Linus Kleberg / Odense</p>
-
-            <a
-                class="footer-contact-link"
-                href="mailto:lkhe84171@edu.ucl.dk">
-                lkhe84171@edu.ucl.dk
-            </a>
+            <a class="footer-contact-link" href="mailto:lkhe84171@edu.ucl.dk">lkhe84171@edu.ucl.dk</a>
         </div>
     </footer>
 </body>
