@@ -8,6 +8,21 @@
 
     --font-family: "Exo", sans-serif;
     --project-card-width: 357px;
+
+    /* Skriftstørrelse / linjehøjde */
+    --h1: 2.875rem/3.5rem;
+    --h2: 2.25rem/2.75rem;
+    --h3: 1.75rem/2.25rem;
+    --h4: 1.375rem/1.875rem;
+    --h5: 1.125rem/1.625rem;
+    --h6: 1rem/1.375rem;
+
+    --lead: 1.25rem/1.875rem;
+    --body: 1.125rem/1.75rem;
+    --nav: 1.125rem/1.5rem;
+    --button: 0.9375rem/1.25rem;
+    --eyebrow: 0.875rem/1.125rem;
+    --caption: 0.875rem/1.25rem;
 }
 
 /* Grundindstillinger */
@@ -21,8 +36,7 @@ body {
     padding-inline: 24px;
     background-color: var(--color-background);
     color: var(--color-text);
-    font-family: var(--font-family);
-    font-weight: 500;
+    font: 500 var(--body) var(--font-family);
 }
 
 a {
@@ -38,6 +52,59 @@ img {
     display: block;
     max-width: 100%;
     height: auto;
+}
+
+/* Typografi fra styletilen */
+h1 {
+    font: 500 var(--h1) var(--font-family);
+    letter-spacing: -0.02em;
+}
+
+h2,
+.about-intro h1 {
+    font: 500 var(--h2) var(--font-family);
+    letter-spacing: -0.02em;
+}
+
+h3,
+.footer-contact p {
+    font: 500 var(--h3) var(--font-family);
+    letter-spacing: -0.01em;
+}
+
+h4 {
+    font: 500 var(--h4) var(--font-family);
+}
+
+h5 {
+    font: 500 var(--h5) var(--font-family);
+}
+
+h6,
+.contact-label {
+    font: 500 var(--h6) var(--font-family);
+}
+
+.intro .page-description,
+.case-description {
+    font: 500 var(--lead) var(--font-family);
+}
+
+.intro p,
+.project-card h2,
+.project-category .project-card p,
+.case-facts,
+.form-note,
+.footer-details,
+figcaption {
+    font: 500 var(--caption) var(--font-family);
+    letter-spacing: normal;
+}
+
+.case-category {
+    font: 500 var(--eyebrow) var(--font-family);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
 }
 
 /* Header og navigation */
@@ -57,8 +124,7 @@ img {
 }
 
 .main-navigation a {
-    font-size: 1.125rem;
-    line-height: 1.5rem;
+    font: 500 var(--nav) var(--font-family);
     text-transform: uppercase;
     text-decoration: none;
 }
@@ -69,32 +135,37 @@ img {
     text-underline-offset: 6px;
 }
 
-/* Fælles overskrifter */
+.mobile-menu {
+    display: none;
+}
+
+/* Navigation med tastatur */
+.skip-link {
+    position: absolute;
+    top: 8px;
+    left: 24px;
+    z-index: 10;
+    padding: 12px 16px;
+    background-color: var(--color-text);
+    color: var(--color-background);
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+/* Afstand omkring overskrifter */
 .intro h1,
 .case-intro h1,
-.contact-intro h1 {
-    margin: 0;
-    font-size: clamp(2rem, 4vw, 2.875rem);
-    line-height: 1.22;
-    letter-spacing: -0.02em;
-    font-weight: 500;
-}
-
-.case-intro h1 {
-    font-weight: 700;
-}
-
+.contact-intro h1,
 .project-category > h2,
 .case-section h2,
 .about-intro h1 {
     margin: 0;
-    font-size: 2.25rem;
-    line-height: 2.75rem;
-    letter-spacing: -0.02em;
-    font-weight: 500;
 }
 
-/* Forsidens og projektoversigtens intro */
+/* Intro på forsiden og projektoversigten */
 .intro,
 .case-intro,
 .about-intro {
@@ -103,14 +174,10 @@ img {
 
 .intro p {
     margin: 0 0 12px;
-    font-size: 0.875rem;
-    line-height: 1.25rem;
 }
 
 .intro .page-description {
     margin: 24px 0 0;
-    font-size: 1.25rem;
-    line-height: 1.875rem;
 }
 
 /* Fælles projektgrid og kort */
@@ -136,27 +203,21 @@ img {
     text-decoration: none;
 }
 
-/* Forsidens korttitler */
+/* Korttitler på forsiden */
 .project-card h2 {
     margin: 20px 0 0;
-    font-size: 0.875rem;
-    line-height: 1.25rem;
-    font-weight: 500;
     text-align: center;
 }
 
-/* Projektoversigtens kategorilinks */
+/* Kategorilinks på projektoversigten */
 .category-navigation {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 12px;
     margin-top: 80px;
-    font-size: 1.125rem;
-    line-height: 1.75rem;
 }
 
-/* Projektoversigtens kategorier */
 .project-category {
     margin-top: 80px;
     scroll-margin-top: 32px;
@@ -166,7 +227,7 @@ img {
     margin-top: 32px;
 }
 
-/* Projektoversigtens kort */
+/* Kort på projektoversigten */
 .project-category .project-card a {
     display: flex;
     flex-direction: column;
@@ -175,29 +236,18 @@ img {
     height: 100%;
 }
 
-.project-category .project-card h3 {
-    margin: 0;
-    font-size: 1.75rem;
-    line-height: 2.25rem;
-    letter-spacing: -0.01em;
-    font-weight: 500;
-}
-
+.project-category .project-card h3,
 .project-category .project-card p {
     margin: 0;
-    font-size: 0.875rem;
-    line-height: 1.25rem;
 }
 
 .project-link {
     margin-top: auto;
-    font-size: 1.125rem;
-    line-height: 1.75rem;
     text-decoration: underline;
     text-underline-offset: 4px;
 }
 
-/* Den enkelte projektsides intro */
+/* Casesider */
 .case-intro {
     display: grid;
     gap: 24px;
@@ -206,43 +256,22 @@ img {
 
 .case-intro a {
     justify-self: start;
-    font-size: 1.125rem;
-    line-height: 1.75rem;
 }
 
-.case-intro p {
+.case-intro p,
+.case-section p {
     margin: 0;
 }
 
-.case-category {
-    font-size: 0.875rem;
-    line-height: 1.125rem;
-    letter-spacing: 0.12em;
-}
-
-.case-description {
-    font-size: 1.25rem;
-    line-height: 1.875rem;
-}
-
-/* Projektsidens indholdssektioner */
 .case-section {
     display: grid;
     gap: 24px;
     margin-top: 80px;
 }
 
-.case-section p {
-    margin: 0;
-    font-size: 1.125rem;
-    line-height: 1.75rem;
-}
-
 /* Projektoplysninger */
 .case-facts {
     margin: 0;
-    font-size: 0.875rem;
-    line-height: 1.25rem;
 }
 
 .case-facts div {
@@ -256,11 +285,8 @@ img {
     margin: 0;
 }
 
-/* Link til næste projekt */
 .case-navigation {
     margin-top: 24px;
-    font-size: 1.125rem;
-    line-height: 1.75rem;
 }
 
 /* About */
@@ -290,10 +316,9 @@ img {
 
 .contact-intro p,
 .contact-intro ul,
-.contact-details {
+.contact-details,
+.contact-details p {
     margin: 0;
-    font-size: 1.125rem;
-    line-height: 1.75rem;
 }
 
 .contact-intro ul {
@@ -311,18 +336,9 @@ img {
     gap: 12px;
 }
 
-.contact-details p {
-    margin: 0;
-}
-
 .contact-details a {
     justify-self: start;
     overflow-wrap: anywhere;
-}
-
-.contact-label {
-    font-size: 1rem;
-    line-height: 1.375rem;
 }
 
 /* Kontaktformular */
@@ -348,11 +364,6 @@ img {
     border-top: 1px solid var(--color-border);
 }
 
-.form-field label {
-    font-size: 1.125rem;
-    line-height: 1.75rem;
-}
-
 .form-field input,
 .form-field textarea {
     display: block;
@@ -363,10 +374,7 @@ img {
     border-radius: 0;
     background-color: transparent;
     color: var(--color-text);
-    font-family: var(--font-family);
-    font-weight: 500;
-    font-size: 1.125rem;
-    line-height: 1.75rem;
+    font: inherit;
 }
 
 .form-field textarea {
@@ -383,11 +391,9 @@ img {
 
 .form-note {
     margin: 0;
-    font-size: 0.875rem;
-    line-height: 1.25rem;
 }
 
-/* Fælles kontaktknap */
+/* Knapper og ikoner */
 .contact-button {
     display: inline-flex;
     justify-content: center;
@@ -396,10 +402,7 @@ img {
     padding: 12px 24px;
     background-color: var(--color-text);
     color: var(--color-background);
-    font-family: var(--font-family);
-    font-weight: 500;
-    font-size: 0.875rem;
-    line-height: 1.5;
+    font: 500 var(--button) var(--font-family);
     text-decoration: none;
 }
 
@@ -408,7 +411,6 @@ img {
     text-underline-offset: 4px;
 }
 
-/* Formularens primære knap */
 .contact-button-primary {
     justify-self: start;
     min-height: 48px;
@@ -417,8 +419,6 @@ img {
     border-radius: 0;
     background-color: var(--color-accent);
     color: var(--color-text);
-    font-size: 0.9375rem;
-    line-height: 1.25rem;
 }
 
 .contact-button-primary:disabled {
@@ -426,7 +426,13 @@ img {
     text-decoration: none;
 }
 
-/* Fælles footer */
+.button-icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+/* Footer */
 .site-footer {
     margin-top: 80px;
     padding-bottom: 48px;
@@ -443,9 +449,6 @@ img {
 
 .footer-contact p {
     margin: 0;
-    font-size: 1.75rem;
-    line-height: 2.25rem;
-    letter-spacing: -0.01em;
 }
 
 .footer-details {
@@ -455,13 +458,6 @@ img {
     gap: 24px;
     border-top: 1px solid var(--color-border);
     padding-top: 40px;
-    font-size: 0.875rem;
-    line-height: 1.25rem;
-}
-
-.footer-name {
-    margin: 0;
-    text-transform: uppercase;
 }
 
 .footer-contact-link {
@@ -470,7 +466,7 @@ img {
     overflow-wrap: anywhere;
 }
 
-/* Hoverbevægelse, når brugeren tillader animation */
+/* Hover på projektkort, når brugeren tillader bevægelse */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .project-card {
         transition: transform 0.2s ease;
@@ -481,88 +477,18 @@ img {
     }
 }
 
-/* Tablet */
-@media (min-width: 768px) {
-    body {
-        padding-inline: 48px;
-    }
-
-    .projects-grid {
-        grid-template-columns: repeat(
-            2,
-            minmax(0, var(--project-card-width))
-        );
-        justify-content: space-between;
-    }
-}
-
-/* Desktop: tre kort og to kontaktkolonner */
-@media (min-width: 1200px) {
-    .contact-layout {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        margin-top: 120px;
-    }
-
-    body {
-        max-width: 1440px;
-        padding-inline: clamp(48px, calc(30vw - 312px), 120px);
-    }
-
-    .projects-grid {
-        grid-template-columns: repeat(
-            3,
-            minmax(0, var(--project-card-width))
-        );
-    }
-}
-/* Ikoner og navigation med tastatur */
-.button-icon {
-    width: 24px;
-    height: 24px;
-    flex-shrink: 0;
-}
-
-.skip-link {
-    position: absolute;
-    left: 24px;
-    top: 8px;
-    padding: 12px 16px;
-    background: var(--color-text);
-    color: var(--color-background);
-    transform: translateY(-200%);
-    z-index: 10;
-}
-
-.skip-link:focus {
-    transform: translateY(0);
-}
-
-/* Smalle skærme: plads til navigation og lange overskrifter */
-@media (max-width: 599px) {
-    .site-header {
-        padding-top: 32px;
-    }
-
-    .intro, .case-intro, .about-intro, .contact-layout,
-    .category-navigation, .project-category, .case-section, .site-footer {
-        margin-top: 48px;
-    }
-
-    h1, h2, h3 {
-        overflow-wrap: anywhere;
-    }
-
-    .footer-contact-link {
-        margin-left: 0;
-    }
-}
-
-/* På mobil åbner Menu det samme sæt links som desktopnavigationen. */
-.mobile-menu {
-    display: none;
-}
-
+/* Mobil */
 @media (width < 768px) {
+    :root {
+        --h1: 2rem/2.5rem;
+        --h2: 1.75rem/2.25rem;
+        --h3: 1.5rem/2rem;
+        --h4: 1.25rem/1.75rem;
+        --lead: 1.125rem/1.625rem;
+        --body: 1rem/1.5rem;
+        --nav: 1rem/1.375rem;
+    }
+
     .site-header {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
@@ -570,7 +496,7 @@ img {
         gap: 0;
     }
 
-    /* Logo og menuknap på samme række */
+    /* Logo og menuknap deler headerens øverste række */
     .site-header > a,
     .mobile-menu {
         grid-area: 1 / 1;
@@ -603,7 +529,7 @@ img {
         cursor: pointer;
     }
 
-    /* SVG'en har 3 px luft efter stregerne */
+    /* Kompenserer for luften i højre side af selve SVG-ikonet */
     .mobile-menu summary svg {
         transform: translateX(3px);
     }
@@ -622,7 +548,7 @@ img {
         display: inline;
     }
 
-    /* Den åbne menu gør headeren højere og skubber indholdet ned */
+    /* Den åbne menu skubber sidens indhold ned */
     .mobile-menu .main-navigation {
         display: grid;
         gap: 0;
@@ -635,9 +561,13 @@ img {
         display: block;
         padding-block: 12px;
     }
-}
 
-@media (width < 768px) {
+    /* Formularen vises før kontaktteksten */
+    .contact-layout > .contact-form {
+        grid-row: 1;
+    }
+
+    /* Logo til venstre og mailadresse til højre */
     .footer-details {
         flex-wrap: nowrap;
         justify-content: space-between;
@@ -645,5 +575,58 @@ img {
 
     .footer-contact-link {
         text-align: right;
+    }
+}
+
+/* Ekstra afstandstilpasning på smalle mobiler */
+@media (max-width: 599px) {
+    .site-header {
+        padding-top: 32px;
+    }
+
+    .intro,
+    .case-intro,
+    .about-intro,
+    .contact-layout,
+    .category-navigation,
+    .project-category,
+    .case-section,
+    .site-footer {
+        margin-top: 48px;
+    }
+
+    h1,
+    h2,
+    h3 {
+        overflow-wrap: anywhere;
+    }
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+    body {
+        padding-inline: 48px;
+    }
+
+    .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, var(--project-card-width)));
+        justify-content: space-between;
+    }
+}
+
+/* Desktop */
+@media (min-width: 1200px) {
+    body {
+        max-width: 1440px;
+        padding-inline: clamp(48px, calc(30vw - 312px), 120px);
+    }
+
+    .projects-grid {
+        grid-template-columns: repeat(3, minmax(0, var(--project-card-width)));
+    }
+
+    .contact-layout {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: 120px;
     }
 }
