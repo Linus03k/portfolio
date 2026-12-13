@@ -636,3 +636,14 @@ img {
         padding-block: 12px;
     }
 }
+
+@media (width < 768px) {
+    .footer-details {
+        flex-wrap: nowrap;
+        justify-content: space-between;
+    }
+
+    .footer-contact-link {
+        text-align: right;
+    }
+}
