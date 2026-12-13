@@ -561,11 +561,6 @@
             padding-block: 12px;
         }
 
-        /* Formularen vises før kontaktteksten */
-        .contact-layout > .contact-form {
-            grid-row: 1;
-        }
-
         /* Logo til venstre og mailadresse til højre */
         .footer-details {
             flex-wrap: nowrap;
