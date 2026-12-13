@@ -1,0 +1,24 @@
+# Clean URLs for the static portfolio on Apache.
+Options -MultiViews -Indexes
+RewriteEngine On
+RewriteOptions AllowNoSlash
+DirectorySlash Off
+
+# Old project names still appear in some shared links.
+RewriteRule ^projects/kitchen-chaos(?:\.html|/)?$ /projects/lerform [R=301,L]
+RewriteRule ^projects/algren-anlaeg(?:\.html|/)?$ /projects/efter-lukketid [R=301,L]
+
+# Redirect explicit browser requests for HTML, but not internal rewrites.
+RewriteCond %{THE_REQUEST} "\s/+index\.html[?\s]"
+RewriteRule ^index\.html$ / [R=301,L]
+
+RewriteCond %{THE_REQUEST} "\s/+[^?\s]+\.html[?\s]"
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^(about|contact|projects|projects/[a-z0-9-]+)\.html$ /$1 [R=301,L]
+
+RewriteRule ^(about|contact|projects|projects/[a-z0-9-]+)/$ /$1 [R=301,L]
+
+# Serve /projects from projects.html even though projects/ is a directory.
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(about|contact|projects|projects/[a-z0-9-]+)$ $1.html [END]
+DirectoryIndex index.html
