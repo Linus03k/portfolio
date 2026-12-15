@@ -1,70 +1,224 @@
+/* ==========================================================================
+   DESIGN TOKENS
+   ========================================================================== */
+
+/* Colours, font and the shared vertical gap between page sections.
+   --space is 80px by default and drops to 48px on narrow phones (see the end). */
 :root{--color-background:#111;--color-text:#fafafa;--color-surface:#323232;--color-border:#a3a3a3;--color-accent:#d81159;--font-family:"Exo",sans-serif;--space:80px}
+
+/* Type scale as "font-size/line-height". The mobile block overrides the larger ones. */
 :root{--h1:2.875rem/3.5rem;--h2:2.25rem/2.75rem;--h3:1.75rem/2.25rem;--lead:1.25rem/1.875rem;--body:1.125rem/1.75rem;--nav:1.125rem/1.5rem;--button:.9375rem/1.25rem;--eyebrow:.875rem/1.125rem;--caption:.875rem/1.25rem}
+
+
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+
 *{box-sizing:border-box}
+
+/* Global margin reset. Spacing is added back per component below. */
 h1,h2,h3,p,ol,dl,dd{margin:0}
+
+/* overflow-wrap:anywhere is inherited, so long words/emails never cause sideways scrolling. */
 body{margin:0 auto;max-width:842px;padding-inline:24px;background:var(--color-background);color:var(--color-text);font:500 var(--body) var(--font-family);overflow-wrap:anywhere}
+
 a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+
+/* One focus style for every focusable element; links sit a little further out. */
 :focus-visible{outline:2px solid currentColor;outline-offset:4px}
 a:focus-visible{outline-offset:6px}
-img{display:block;max-width:100%;height:auto}
+
+
+/* ==========================================================================
+   TYPOGRAPHY
+   ========================================================================== */
+
 h1{font:500 var(--h1) var(--font-family);letter-spacing:-.02em}
 h2{font:500 var(--h2) var(--font-family);letter-spacing:-.02em}
 h3,.footer-contact p{font:500 var(--h3) var(--font-family);letter-spacing:-.01em}
+
+/* Intro paragraph on the projects page and the case description */
 .intro .page-description,.case-description{font:500 var(--lead) var(--font-family)}
+
+/* Small text: card titles and blurbs, project facts, form note, footer */
 .intro p,.project-card h2,.project-category .project-card p,.case-facts,.form-note,.footer-details{font:500 var(--caption) var(--font-family)}
+
+/* Small uppercase label above the case title */
 .case-category{font:500 var(--eyebrow) var(--font-family);letter-spacing:.12em;text-transform:uppercase}
+
+
+/* ==========================================================================
+   HEADER AND NAVIGATION
+   ========================================================================== */
+
 .site-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-top:48px}
 .main-navigation{display:flex;flex-wrap:wrap;gap:12px clamp(16px,3vw,32px)}
 .main-navigation a{font:500 var(--nav) var(--font-family);text-transform:uppercase;text-decoration:none}
+
+/* Underline the current page (aria-current="page" or "location") */
 .main-navigation a[aria-current]{text-decoration:underline;text-underline-offset:6px}
+
+/* "Skip to content" link: parked above the viewport until it gets keyboard focus */
 .skip-link{position:absolute;top:8px;left:24px;z-index:10;padding:12px 16px;background:var(--color-text);color:var(--color-background);transform:translateY(-200%)}
 .skip-link:focus{transform:none}
+
+
+/* ==========================================================================
+   PAGE SPACING
+   ========================================================================== */
+
+/* Every major block starts --space below whatever comes before it */
 .intro,.case-intro,.about-intro,.category-navigation,.project-category,.case-section,.contact-layout,.site-footer{margin-top:var(--space)}
+
+/* Blocks that stack their children in one column with a 24px gap.
+   min-width:0 lets the contact columns shrink instead of overflowing. */
 .case-intro,.about-intro,.case-section,.contact-intro,.contact-form{display:grid;align-content:start;gap:24px;min-width:0}
-.case-intro{justify-items:start;margin-bottom:24px}
+
+
+/* ==========================================================================
+   INTRO (home and projects pages)
+   ========================================================================== */
+
 .intro p{margin-bottom:12px}
+
+/* Overrides the 12px above: more space before, none after */
 .intro .page-description{margin:24px 0 0}
+
+
+/* ==========================================================================
+   PROJECT GRID AND CARDS
+   ========================================================================== */
+
+/* Column count comes from --cols: 1 on mobile, 2 on tablet, 3 on desktop (set at the end) */
 .projects-grid{display:grid;grid-template-columns:repeat(var(--cols,1),minmax(0,357px));justify-content:center;gap:48px 32px;margin-top:48px}
+
+/* The transition only runs when the hover lift at the end of the file is active */
 .project-card{min-width:0;transition:transform .2s}
 .project-card img,.case-image{width:100%}
 .project-card a{display:block;text-decoration:none}
+
+/* Card title on the home page */
 .project-card h2{margin:20px 0 0;text-align:center;letter-spacing:normal}
+
+
+/* ==========================================================================
+   PROJECTS PAGE
+   ========================================================================== */
+
 .category-navigation{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+
+/* Keeps a little air above the heading when jumping to #digital-design etc. */
 .project-category{scroll-margin-top:32px}
 .project-category .projects-grid{margin-top:32px}
+
+/* Cards here are taller: image, title, text, then "View project" pinned to the bottom */
 .project-category .project-card a{display:flex;flex-direction:column;align-items:flex-start;gap:16px;height:100%}
 .project-link{margin-top:auto;text-decoration:underline;text-underline-offset:4px}
+
+
+/* ==========================================================================
+   CASE PAGES
+   ========================================================================== */
+
+/* Back link, category, title and description sit left-aligned in a column */
+.case-intro{justify-items:start;margin-bottom:24px}
+
+/* Project facts: "Label: value" pairs that wrap onto a new line when narrow */
 .case-facts div{display:flex;flex-wrap:wrap;gap:0 4px}
 .case-navigation{margin-top:24px}
+
+
+/* ==========================================================================
+   CONTACT PAGE
+   ========================================================================== */
+
+/* One column on mobile, two on desktop (set at the end) */
 .contact-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:48px}
+
+/* gap:1lh = one line of text between the paragraphs and the numbered list */
 .contact-instructions{display:grid;gap:1lh}
 .contact-instructions>ol{padding-inline-start:1.5em}
+
+
+/* ==========================================================================
+   FORM
+   ========================================================================== */
+
+/* The three fields share one bordered box, separated by thin lines */
 .form-fields{border:1px solid var(--color-border);background:var(--color-surface)}
 .form-field{display:grid;gap:4px;padding:12px 16px}
 .form-field+.form-field{border-top:1px solid var(--color-border)}
+
+/* Borderless, transparent inputs so the field box does the visual work */
 .form-field input,.form-field textarea{width:100%;min-width:0;padding:4px 0;border:0;border-radius:0;background:transparent;color:var(--color-text);font:inherit}
 .form-field textarea{min-height:124px;resize:vertical}
+
+
+/* ==========================================================================
+   BUTTONS
+   ========================================================================== */
+
+/* Default button: light background, dark text */
 .contact-button{display:inline-flex;justify-content:center;align-items:center;gap:16px;padding:12px 24px;background:var(--color-text);color:var(--color-background);font:500 var(--button) var(--font-family);text-decoration:none}
 .contact-button:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* Submit button variant: accent colour. Must stay below .contact-button so it wins. */
 .contact-button-primary{justify-self:start;min-height:48px;padding:12px 16px;border:0;border-radius:0;background:var(--color-accent);color:var(--color-text)}
+
+/* Must stay below the :hover rule above so the disabled button never underlines */
 .contact-button-primary:disabled{cursor:not-allowed;text-decoration:none}
 .button-icon{width:24px;height:24px;flex-shrink:0}
+
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+
 .footer-contact{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;padding-block:40px}
+
+/* Logo left, email right. Its bottom padding is the page's bottom margin. */
 .footer-details{display:flex;justify-content:space-between;align-items:center;gap:24px;border-top:1px solid var(--color-border);padding:40px 0 48px}
 .footer-contact-link{min-width:0;text-align:right}
+
+
+/* ==========================================================================
+   RESPONSIVE: keep these below everything above so they override it
+   ========================================================================== */
+
+/* Lift project cards on hover, only for mouse users who haven't asked for less motion */
 @media (hover:hover) and (prefers-reduced-motion:no-preference){.project-card:hover{transform:translateY(-4px)}}
+
+/* Mobile (under 768px): smaller type and the hamburger menu */
 @media (width<768px){
 :root{--h1:2rem/2.5rem;--h2:1.75rem/2.25rem;--h3:1.5rem/2rem;--lead:1.125rem/1.625rem;--body:1rem/1.5rem;--nav:1rem/1.375rem}
+
+/* Logo and menu button share the first grid cell: logo left, button right */
 .site-header{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:0}
 .site-header>a,.mobile-menu{grid-area:1/1}
 .site-header>a{display:grid;align-items:center;justify-self:start;min-height:48px;z-index:1}
+
+/* Hide the desktop nav; the nav inside <details> takes over */
 .site-header>.main-navigation{display:none}
 .mobile-menu summary{display:grid;place-items:center end;width:48px;height:48px;margin-left:auto;list-style:none;cursor:pointer}
+
+/* Nudge the icon right to offset the empty space inside the SVG */
 .mobile-menu summary svg{transform:translateX(3px)}
+
+/* Show the hamburger when closed and the cross when open */
 .mobile-menu:not([open]) .menu-cross,.mobile-menu[open] .menu-bars{display:none}
+
+/* The open menu pushes the page content down */
 .mobile-menu .main-navigation{display:grid;gap:0;margin-top:8px;padding-block:8px;border-block:1px solid var(--color-border)}
 .mobile-menu .main-navigation a{padding-block:12px}
 }
+
+/* Small phones (up to 599px): tighter vertical spacing */
 @media (max-width:599px){:root{--space:48px}.site-header{padding-top:32px}}
+
+/* Tablet and up (768px+): 2 columns, wider side padding, hide the hamburger.
+   The clamp() resolves to 48px until 1200px, then grows to 120px. */
 @media (min-width:768px){body{padding-inline:clamp(48px,calc(30vw - 312px),120px)}.mobile-menu{display:none}.projects-grid{--cols:2;justify-content:space-between}}
+
+/* Desktop (1200px+): wider page, 3 columns, two-column contact layout */
 @media (min-width:1200px){body{max-width:1440px}.projects-grid{--cols:3}.contact-layout{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:120px}}
